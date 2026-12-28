@@ -10,3 +10,4 @@ simtest
 trace.inc
 playtape.inc
 undermined-demo*
+.cache/

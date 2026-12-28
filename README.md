@@ -25,6 +25,11 @@ Needs `mipsel-none-elf-gcc` and the nugget submodule (pulled by `--recursive`;
 The demo builds exist because START cannot be pressed in a headless emulator,
 which for a while made the title screen the only photographable part of the game.
 
+clangd works without setting anything up: `compile_flags.txt` and `.clangd` have the flags. It needs the submodules,
+`mipsel-none-elf-g++` on `PATH` (a link to `mipsel-linux-gnu-g++` with that name will do),
+and an editor that passes `--query-driver=**/mipsel-*-g*` to clangd, as `.vscode/` does.
+Run `make trace.inc playtape.inc` once first, for the self-test.
+
 ## Playing
 
 Pad moves. X grabs without moving - it digs, collects and pushes in the given
