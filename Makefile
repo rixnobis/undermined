@@ -27,3 +27,13 @@ endif
 PSYQO_ROOT ?= third_party/nugget
 
 include $(PSYQO_ROOT)/psyqo/psyqo.mk
+
+# The rules on the PC, and what they do in a recorded game, which the self-test compares with.
+simtest: simtest.cpp cave.cpp levels.cpp sound.cpp agent.cpp $(wildcard *.hh)
+	g++ -std=c++20 -O2 -Wall -o $@ $(filter %.cpp,$^)
+
+trace.inc: simtest
+	./simtest --emit $@
+
+playtape.inc: simtest
+	./simtest --emit-tape $@
